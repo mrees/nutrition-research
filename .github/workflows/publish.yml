@@ -1,0 +1,68 @@
+name: Publish website
+
+# Publishes web/ to https://nutrition.here.now/nutrition-research/
+# Needs the repository secret HERENOW_API_KEY.
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/publish.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-website
+  cancel-in-progress: false
+
+env:
+  SLUG: awake-poplar-bwh6
+  SKILL_COMMIT: 26d3cf407b0bff4525591a540074382c02884ac0
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check the pages before publishing
+        run: |
+          set -euo pipefail
+          NEWEST=$(ls web/briefing-20*.html | sort | tail -1 | xargs basename)
+          grep -m1 'file: "briefing-' web/nav.js | grep -q "$NEWEST" || { echo "::error::nav.js does not list $NEWEST first"; exit 1; }
+          grep -q "$NEWEST" web/index.html || { echo "::error::The home page does not list $NEWEST"; exit 1; }
+          LIVE=$(curl -fsS --retry 3 "https://$SLUG.here.now/nav.js?check=$GITHUB_RUN_ID" | grep -oE 'briefing-20[0-9-]+\.html' | sort | tail -1)
+          echo "Newest here: $NEWEST. Newest on the website: $LIVE."
+          if [[ "$NEWEST" < "$LIVE" ]]; then echo "::error::The website is newer than this repository. Nothing was published."; exit 1; fi
+          echo "NEWEST=$NEWEST" >> "$GITHUB_ENV"
+
+      - name: Fetch the here.now publishing script (fixed version)
+        run: |
+          set -euo pipefail
+          git init -q "$RUNNER_TEMP/skill" && cd "$RUNNER_TEMP/skill"
+          git fetch -q --depth 1 https://github.com/heredotnow/skill.git "$SKILL_COMMIT"
+          git checkout -q FETCH_HEAD
+
+      - name: Publish
+        env:
+          HERENOW_API_KEY: ${{ secrets.HERENOW_API_KEY }}
+        run: |
+          set -euo pipefail
+          [ -n "$HERENOW_API_KEY" ] || { echo "::error::The secret HERENOW_API_KEY is missing"; exit 1; }
+          cd web
+          bash "$RUNNER_TEMP/skill/here-now/scripts/publish.sh" . --slug "$SLUG" --client github-actions
+
+      - name: Check the live website
+        run: |
+          set -euo pipefail
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS "https://$SLUG.here.now/$NEWEST?check=$GITHUB_RUN_ID-$i" -o page.html && cmp -s page.html "web/$NEWEST" \
+              && curl -fsS "https://nutrition.here.now/nutrition-research/?check=$GITHUB_RUN_ID-$i" | grep -q "$NEWEST"; then
+              echo "Published and checked: $NEWEST" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Published, but the live page could not be confirmed"; exit 1
