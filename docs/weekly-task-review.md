@@ -2,7 +2,7 @@
 
 ## Summary
 
-The briefings are being written every week, but the last three have not reached the website. Publishing is the part that needs attention.
+The briefings are written every week. The 6, 13 and 20 December briefings had not reached the website; they were published by hand on 23 December and checked on the live page. Automatic publishing still needs attention.
 
 ## What was found
 
@@ -10,12 +10,12 @@ The briefings are being written every week, but the last three have not reached 
 |---|---|
 | "Nutrition briefing" task | On. Runs Sundays at 5:30 am. Last run 20 December, completed. Next run 27 December |
 | Briefings written | Every Sunday from 13 September to 20 December |
-| Newest briefing on the website | 29 November |
-| Written but not published | 6, 13 and 20 December |
+| Newest briefing on the website | 20 December (it was 29 November before publishing by hand) |
+| Written but not published | None |
 
 ## Problems, most important first
 
-**1. The website is not being updated.** The scheduled session is usually blocked from here.now, so the Mac job at 7:30 am on Sundays is meant to publish. Its script records every success or failure in the activity log, yet the only entry is from 15 November, the day it was installed. This suggests the job is not running, or cannot reach the OneDrive folder. The Mac's own log, `~/.herenow/publish-site.log`, should show the reason.
+**1. The website is not being updated automatically.** The scheduled session is usually blocked from here.now, so the Mac job at 7:30 am on Sundays is meant to publish. Its script records every success or failure in the activity log, yet the only entry is from 15 November, the day it was installed. This suggests the job is not running, or cannot reach the OneDrive folder. The Mac's own log, `~/.herenow/publish-site.log`, should show the reason.
 
 **2. There may be two weekly tasks doing the same work.** The activity log describes a second task on the Mac, `weekly-nutrition-briefing`, also on Sundays at about 5:30 am. The log for 29 November shows more than one run, with the later ones stopping because the briefing already existed. The second task could not be seen from here, so please check the scheduled tasks list in the Claude app on the Mac. If they start together, they could change the same files at once. Keep one.
 
@@ -25,7 +25,7 @@ The briefings are being written every week, but the last three have not reached 
 
 ## Suggested instructions for the "Nutrition briefing" task
 
-Not applied. The current instructions are unchanged.
+Not applied. On 23 December one section was added to the current instructions: storing each week's files in this repository. If the wording below is adopted, keep that section.
 
 ---
 

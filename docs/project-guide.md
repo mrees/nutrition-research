@@ -37,6 +37,7 @@ A weekly, plain-language briefing on new nutrition research for adults over 75, 
 8. **Refresh the version number** (`?v=YYYYMMDD`) in every `web/*.html` page and in the `ingest_briefing.py` template, because `nav.js` has changed.
 9. **Publish** (below), then **check** the live home page shows the new date.
 10. **Log** the work in `project_activity_log.md`.
+11. **Store** the new and changed files in this repository. See `CLAUDE.md` for the rules on private details.
 
 Never copy briefing pages into `summary-archive/`. It links to the pages in `web/`.
 
