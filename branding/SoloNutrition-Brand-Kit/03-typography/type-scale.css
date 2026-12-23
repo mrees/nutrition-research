@@ -1,0 +1,7 @@
+:root { --sn-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+.sn-display { font-family: var(--sn-font); font-size: 32px; font-weight: 800; color: #2C1A0A; }
+.sn-h1 { font-family: var(--sn-font); font-size: 22px; font-weight: 700; color: #2C1A0A; }
+.sn-h2 { font-family: var(--sn-font); font-size: 17px; font-weight: 700; color: #2C1A0A; }
+.sn-body { font-family: var(--sn-font); font-size: 14px; font-weight: 400; color: #96583A; }
+.sn-label { font-family: var(--sn-font); font-size: 10px; font-weight: 700; color: #B8652A; text-transform: uppercase; letter-spacing: 0.14em; }
+.sn-nutrition { font-family: var(--sn-font); font-size: 12px; font-weight: 600; color: #4A8A60; }

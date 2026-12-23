@@ -1,0 +1,11 @@
+# Machine-specific or temporary
+.DS_Store
+__pycache__/
+*.pyc
+backups/
+.herenow/
+.claude/settings.local.json
+*.db-journal
+# Never store credentials
+.env
+credentials*

@@ -1,0 +1,90 @@
+/* SoloNutrition design tokens — v2.0 (October 2026)
+   Source of truth: 09-guidelines/brand-guidelines.html
+   Ten colours only. Do not introduce new colours without explicit approval. */
+:root {
+  /* Colour */
+  --sn-midnight-oak: #2C1A0A;  /* Midnight oak — Headlines, navigation, wordmark on light backgrounds; dark feature-section backgrounds */
+  --sn-dark-walnut: #5C3418;  /* Dark walnut — Dark surfaces, secondary backgrounds */
+  --sn-chestnut: #8B4E22;  /* Chestnut — Supporting UI elements */
+  --sn-terracotta: #B8652A;  /* Terracotta — Primary brand colour (with Sage) — logo tile, “Solo” in wordmark, key UI elements */
+  --sn-warm-amber: #D4843C;  /* Warm amber — CTAs, buttons, active states, accent dot in mark */
+  --sn-honey: #E8A85A;  /* Honey — Highlights, hover states */
+  --sn-warm-cream: #F5D4A0;  /* Warm cream — Card backgrounds, warm fills */
+  --sn-parchment: #FAF0E0;  /* Parchment — Page background, logo fill on dark surfaces */
+  --sn-sienna: #96583A;  /* Sienna — Body copy, captions, secondary labels */
+  --sn-sage: #4A8A60;  /* Sage — Primary brand colour (with Terracotta) — hero headlines, “Nutrition” in wordmark, nutrition callouts, success states */
+
+  /* Short aliases (match nutrition.here.now CSS) */
+  --oak: var(--sn-midnight-oak);
+  --walnut: var(--sn-dark-walnut);
+  --chestnut: var(--sn-chestnut);
+  --terracotta: var(--sn-terracotta);
+  --amber: var(--sn-warm-amber);
+  --honey: var(--sn-honey);
+  --cream: var(--sn-warm-cream);
+  --parchment: var(--sn-parchment);
+  --sienna: var(--sn-sienna);
+  --sage: var(--sn-sage);
+  --border: rgba(44, 26, 10, 0.12);  /* Midnight oak @ 12% */
+
+  /* Semantic roles */
+  --sn-bg-page: var(--sn-parchment);
+  --sn-white: #FFFFFF;  /* neutral surface only — cards, tables, forms on Parchment. Never large areas, never text/accents */
+  --sn-bg-card: var(--sn-white);
+  --sn-bg-warm: var(--sn-warm-cream);
+  --sn-bg-dark: var(--sn-midnight-oak);  /* one dark feature section per page, where sensible */
+  --sn-text-heading: var(--sn-midnight-oak);
+  --sn-text-hero: var(--sn-sage);  /* hero headlines ≥32px; Midnight oak also allowed */
+  --sn-text-body: var(--sn-sienna);
+  --sn-text-label: var(--sn-terracotta);
+  --sn-text-nutrition: var(--sn-sage);
+  --sn-text-on-dark: var(--sn-parchment);
+  --sn-action: var(--sn-warm-amber);
+  --sn-action-hover: var(--sn-honey);
+  --sn-brand: var(--sn-terracotta);
+  --sn-success: var(--sn-sage);
+
+  /* Typography — system stack only, no web fonts */
+  --sn-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --sn-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sn-type-display-size: 32px;
+  --sn-type-display-weight: 800;
+  --sn-type-display-color: var(--sn-midnight-oak);
+  --sn-type-h1-size: 22px;
+  --sn-type-h1-weight: 700;
+  --sn-type-h1-color: var(--sn-midnight-oak);
+  --sn-type-h2-size: 17px;
+  --sn-type-h2-weight: 700;
+  --sn-type-h2-color: var(--sn-midnight-oak);
+  --sn-type-body-size: 14px;
+  --sn-type-body-weight: 400;
+  --sn-type-body-color: var(--sn-sienna);
+  --sn-type-label-size: 10px;
+  --sn-type-label-weight: 700;
+  --sn-type-label-color: var(--sn-terracotta);
+  --sn-type-nutrition-size: 12px;
+  --sn-type-nutrition-weight: 600;
+  --sn-type-nutrition-color: var(--sn-sage);
+  --sn-type-label-tracking: 0.14em;
+  --sn-line-height-body: 1.6;
+  --sn-line-height-heading: 1.2;
+
+  /* Shape & layout (observed on nutrition.here.now) */
+  --sn-radius-sm: 8px;   /* nav pills, buttons */
+  --sn-radius-md: 14px;  /* lockup tile, inputs */
+  --sn-radius-lg: 20px;  /* cards, panels */
+  --sn-header-height: 78px;
+  --sn-gutter: clamp(24px, 5vw, 80px);
+  --sn-logo-header-width: 396px;
+  --sn-logo-header-width-mobile: 331px;
+  --sn-logo-footer-width: 378px;
+}
+
+/* Ready-made type classes */
+body { font-family: var(--sn-font); background: var(--sn-bg-page); color: var(--sn-text-body); font-size: var(--sn-type-body-size); line-height: var(--sn-line-height-body); }
+.sn-display { font-size: var(--sn-type-display-size); font-weight: var(--sn-type-display-weight); color: var(--sn-type-display-color); }
+.sn-h1 { font-size: var(--sn-type-h1-size); font-weight: var(--sn-type-h1-weight); color: var(--sn-type-h1-color); }
+.sn-h2 { font-size: var(--sn-type-h2-size); font-weight: var(--sn-type-h2-weight); color: var(--sn-type-h2-color); }
+.sn-body { font-size: var(--sn-type-body-size); font-weight: var(--sn-type-body-weight); color: var(--sn-type-body-color); }
+.sn-label { font-size: var(--sn-type-label-size); font-weight: var(--sn-type-label-weight); color: var(--sn-type-label-color); text-transform: uppercase; letter-spacing: var(--sn-type-label-tracking); }
+.sn-nutrition { font-size: var(--sn-type-nutrition-size); font-weight: var(--sn-type-nutrition-weight); color: var(--sn-type-nutrition-color); }

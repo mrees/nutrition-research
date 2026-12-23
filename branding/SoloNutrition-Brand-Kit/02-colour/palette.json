@@ -1,0 +1,112 @@
+[
+  {
+    "name": "Midnight oak",
+    "token": "midnight-oak",
+    "hex": "#2C1A0A",
+    "rgb": [
+      44,
+      26,
+      10
+    ],
+    "use": "Headlines, navigation, wordmark on light backgrounds; dark feature-section backgrounds"
+  },
+  {
+    "name": "Dark walnut",
+    "token": "dark-walnut",
+    "hex": "#5C3418",
+    "rgb": [
+      92,
+      52,
+      24
+    ],
+    "use": "Dark surfaces, secondary backgrounds"
+  },
+  {
+    "name": "Chestnut",
+    "token": "chestnut",
+    "hex": "#8B4E22",
+    "rgb": [
+      139,
+      78,
+      34
+    ],
+    "use": "Supporting UI elements"
+  },
+  {
+    "name": "Terracotta",
+    "token": "terracotta",
+    "hex": "#B8652A",
+    "rgb": [
+      184,
+      101,
+      42
+    ],
+    "use": "Primary brand colour (with Sage) — logo tile, “Solo” in wordmark, key UI elements"
+  },
+  {
+    "name": "Warm amber",
+    "token": "warm-amber",
+    "hex": "#D4843C",
+    "rgb": [
+      212,
+      132,
+      60
+    ],
+    "use": "CTAs, buttons, active states, accent dot in mark"
+  },
+  {
+    "name": "Honey",
+    "token": "honey",
+    "hex": "#E8A85A",
+    "rgb": [
+      232,
+      168,
+      90
+    ],
+    "use": "Highlights, hover states"
+  },
+  {
+    "name": "Warm cream",
+    "token": "warm-cream",
+    "hex": "#F5D4A0",
+    "rgb": [
+      245,
+      212,
+      160
+    ],
+    "use": "Card backgrounds, warm fills"
+  },
+  {
+    "name": "Parchment",
+    "token": "parchment",
+    "hex": "#FAF0E0",
+    "rgb": [
+      250,
+      240,
+      224
+    ],
+    "use": "Page background, logo fill on dark surfaces"
+  },
+  {
+    "name": "Sienna",
+    "token": "sienna",
+    "hex": "#96583A",
+    "rgb": [
+      150,
+      88,
+      58
+    ],
+    "use": "Body copy, captions, secondary labels"
+  },
+  {
+    "name": "Sage",
+    "token": "sage",
+    "hex": "#4A8A60",
+    "rgb": [
+      74,
+      138,
+      96
+    ],
+    "use": "Primary brand colour (with Terracotta) — hero headlines, “Nutrition” in wordmark, nutrition callouts, success states"
+  }
+]

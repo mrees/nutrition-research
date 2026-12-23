@@ -1,0 +1,668 @@
+/* =====================================================
+   SoloNutrition — Shared Stylesheet
+   Conforms to SoloNutrition Brand Kit v2.0 (October 2026)
+   Source: Wave3/branding/SoloNutrition-Brand-Kit
+   Ten brand colours only (+ White for contained cards/forms).
+   ===================================================== */
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Brand colours — 02-colour/colour-system.md */
+  --sn-midnight-oak: #2C1A0A;  /* headlines, navigation, dark feature surfaces */
+  --sn-dark-walnut:  #5C3418;  /* dark surfaces, secondary backgrounds */
+  --sn-chestnut:     #8B4E22;  /* supporting UI elements */
+  --sn-terracotta:   #B8652A;  /* primary brand colour (with Sage) */
+  --sn-warm-amber:   #D4843C;  /* CTAs, buttons, active states */
+  --sn-honey:        #E8A85A;  /* highlights, hover states */
+  --sn-warm-cream:   #F5D4A0;  /* card backgrounds, warm fills */
+  --sn-parchment:    #FAF0E0;  /* page background */
+  --sn-sienna:       #96583A;  /* body copy, captions */
+  --sn-sage:         #4A8A60;  /* primary brand colour (with Terracotta), hero headlines, nutrition callouts */
+  --sn-white:        #FFFFFF;  /* neutral surface — cards, tables, forms only */
+
+  /* Legacy names kept so existing markup keeps working */
+  --midnight-oak: var(--sn-midnight-oak);
+  --dark-walnut:  var(--sn-dark-walnut);
+  --chestnut:     var(--sn-chestnut);
+  --terracotta:   var(--sn-terracotta);
+  --warm-amber:   var(--sn-warm-amber);
+  --honey:        var(--sn-honey);
+  --warm-cream:   var(--sn-warm-cream);
+  --parchment:    var(--sn-parchment);
+  --sienna:       var(--sn-sienna);
+  --sage:         var(--sn-sage);
+  --border:       rgba(44, 26, 10, 0.12);  /* Midnight oak @ 12% */
+  --border-dark:  rgba(250, 240, 224, 0.12); /* Parchment @ 12%, on dark surfaces */
+
+  /* Typography — system stack only (03-typography) */
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --label-tracking: 0.14em;
+
+  /* Shape & layout (06-tokens) */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius:    20px;
+  --sidebar-width: 272px;
+  --gutter: clamp(20px, 4vw, 56px);
+}
+
+html { font-size: 16px; }
+
+body {
+  font-family: var(--font);
+  background: var(--parchment);
+  color: var(--sienna);
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Links: Chestnut keeps small text above WCAG AA on Parchment (5.8:1) */
+a { color: var(--chestnut); text-decoration: none; }
+a:hover { color: var(--terracotta); text-decoration: underline; }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--honey);
+  outline-offset: 2px;
+}
+
+/* ── Layout ── */
+.layout { display: flex; min-height: 100vh; }
+
+/* ── Sidebar (dark surface: Midnight oak, Parchment/Warm cream text, Honey accents) ── */
+.sidebar {
+  width: var(--sidebar-width);
+  background: var(--midnight-oak);
+  color: var(--parchment);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.sidebar-brand {
+  display: block;
+  padding: 18px 16px 14px;
+  border-bottom: 1px solid var(--border-dark);
+  text-decoration: none;
+}
+.sidebar-brand:hover { text-decoration: none; }
+/* Approved dark logo — Brand Kit 01-logos/footer/solonutrition-footer-logo-dark.svg */
+.sidebar-brand img { display: block; width: 100%; max-width: 240px; height: auto; }
+
+.sidebar-search {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.sidebar-search input {
+  width: 100%;
+  background: rgba(250, 240, 224, 0.08);
+  border: 1px solid rgba(250, 240, 224, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  color: var(--parchment);
+  font-size: 15px;
+  font-family: var(--font);
+  outline: none;
+}
+.sidebar-search input::placeholder { color: rgba(245, 212, 160, 0.7); }
+.sidebar-search input:focus { border-color: var(--honey); background: rgba(250, 240, 224, 0.12); }
+
+.sidebar-nav { padding: 12px 0; flex: 1; }
+
+.nav-section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--honey);
+  padding: 10px 20px 4px;
+  margin-top: 4px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--warm-cream);
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.nav-link:hover {
+  background: rgba(232, 168, 90, 0.12);
+  color: var(--parchment);
+  text-decoration: none;
+}
+.nav-link.active {
+  background: rgba(212, 132, 60, 0.2);
+  color: var(--parchment);
+  border-left-color: var(--warm-amber);
+  font-weight: 700;
+}
+.nav-link .nav-date {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--honey);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.nav-link.hidden { display: none; }
+
+.sidebar-footer {
+  padding: 14px 20px;
+  border-top: 1px solid var(--border-dark);
+  font-size: 12px;
+  color: var(--warm-cream);
+  line-height: 1.5;
+}
+
+/* ── Main content ── */
+.main {
+  margin-left: var(--sidebar-width);
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Topbar mirrors the brand site header: translucent Parchment, blurred, hairline border */
+.topbar {
+  background: rgba(250, 240, 224, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 16px var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.menu-toggle {
+  display: none;
+  font: 700 14px/1 var(--font);
+  color: var(--midnight-oak);
+  background: transparent;
+  border: 1.5px solid var(--warm-amber);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.menu-toggle:hover { background: var(--warm-cream); }
+
+.breadcrumb {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sienna);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.breadcrumb a { color: var(--midnight-oak); font-weight: 700; }
+.breadcrumb a:hover { color: var(--terracotta); }
+.breadcrumb span { opacity: 0.75; }
+
+.content { padding: 44px var(--gutter); max-width: 920px; flex: 1; }
+
+/* ── Page header ── */
+.page-header { margin-bottom: 28px; }
+
+/* Label style: Terracotta, 700, uppercase, 0.14em (sized up from 10px for a 75+ readership) */
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 8px;
+}
+
+/* Display / hero headline: Sage, ≥32px, 800 — one hero colour per page */
+.page-title {
+  font-size: clamp(32px, 4vw, 40px);
+  font-weight: 800;
+  color: var(--sage);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+
+.page-date {
+  font-size: 17px;
+  color: var(--sienna);
+}
+
+.page-divider {
+  height: 3px;
+  background: linear-gradient(90deg, var(--terracotta) 0%, var(--warm-amber) 60%, transparent 100%);
+  border-radius: 2px;
+  margin: 20px 0 32px;
+}
+.page-divider.spaced { margin-top: 40px; }
+
+/* ── Briefing content ── */
+.briefing-body h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--midnight-oak);
+  line-height: 1.25;
+  margin: 36px 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.briefing-body h2:first-child { margin-top: 0; }
+/* Entries linked from the sources pages (briefing-<date>.html#finding-N) */
+.briefing-body h2[id] { scroll-margin-top: 96px; }
+.briefing-body h2:target { background: var(--warm-cream); border-radius: var(--radius-sm); padding: 6px 10px 8px; }
+
+.briefing-body h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--midnight-oak);
+  line-height: 1.25;
+  margin: 20px 0 6px;
+}
+
+.briefing-body p {
+  font-size: 17px;
+  color: var(--sienna);
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.briefing-body strong { color: var(--midnight-oak); font-weight: 700; }
+.briefing-body em { color: var(--sienna); }
+
+.briefing-body ul, .briefing-body ol {
+  margin: 8px 0 18px 22px;
+}
+.briefing-body li {
+  font-size: 17px;
+  color: var(--sienna);
+  line-height: 1.65;
+  margin-bottom: 6px;
+}
+
+.sources-heading, .briefing-body h2.sources-heading { font-size: 20px; font-weight: 700; color: var(--midnight-oak); margin: 0 0 10px; padding-bottom: 0; border-bottom: none; }
+.sources-note { font-size: 15px; color: var(--sienna); }
+
+/* Per-finding source pills */
+.finding-sources { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 18px; padding: 0; }
+.finding-src-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--chestnut);
+  background: var(--sn-white);
+  border: 1px solid rgba(184, 101, 42, 0.35);
+  border-radius: 20px;
+  padding: 4px 12px;
+  text-decoration: none;
+  line-height: 1.4;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+.finding-src-link:hover {
+  background: var(--warm-cream);
+  color: var(--midnight-oak);
+  border-color: var(--warm-amber);
+  text-decoration: none;
+}
+.finding-src-link::before { content: "↗"; font-size: 11px; opacity: 0.75; }
+
+/* Tip callout box — White card, Terracotta rule */
+.tip-box {
+  background: var(--sn-white);
+  border-left: 4px solid var(--terracotta);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 14px 18px;
+  margin: 16px 0;
+}
+.tip-box p { margin-bottom: 0; font-size: 16px; }
+.tip-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 4px;
+}
+
+/* Nutrition callout — White card, Sage rule (Brand Kit .sn-callout--nutrition) */
+.sage-box {
+  background: var(--sn-white);
+  border-left: 4px solid var(--sage);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 14px 18px;
+  margin: 16px 0;
+}
+.sage-box p { margin-bottom: 0; font-size: 16px; color: var(--sienna); }
+
+/* Summary table */
+.summary-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 20px 0 28px;
+  font-size: 15px;
+  background: var(--sn-white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.summary-table thead th {
+  background: var(--midnight-oak);
+  color: var(--parchment);
+  padding: 11px 14px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.summary-table tbody tr:nth-child(even) { background: rgba(250, 240, 224, 0.6); }
+.summary-table tbody td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.5;
+  color: var(--sienna);
+}
+.summary-table tbody td:first-child { font-weight: 700; color: var(--midnight-oak); }
+.summary-table tbody tr:last-child td { border-bottom: none; }
+
+/* Disclaimer */
+.disclaimer {
+  background: var(--sn-white);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  font-size: 15px;
+  color: var(--sienna);
+  margin-top: 40px;
+  border: 1px solid var(--border);
+}
+
+/* Sources list */
+.sources-list {
+  margin: 20px 0;
+  list-style: none;
+  padding: 0;
+}
+.sources-list li {
+  position: relative;
+  padding: 10px 0 10px 22px;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+  color: var(--sienna);
+}
+.sources-list li:last-child { border-bottom: none; }
+.sources-list li::before {
+  content: "↗";
+  position: absolute;
+  left: 2px;
+  top: 12px;
+  color: var(--terracotta);
+  font-size: 13px;
+}
+.sources-list a { color: var(--chestnut); font-weight: 600; }
+.sources-list a:hover { color: var(--terracotta); }
+
+/* Older / All / Newer pagination */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.pager a { color: var(--chestnut); font-size: 15px; font-weight: 700; }
+.pager a:hover { color: var(--terracotta); }
+
+/* ── Index cards ── */
+.briefing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.briefing-card {
+  background: var(--sn-white);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--terracotta);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  text-decoration: none;
+  display: block;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+.briefing-card:hover {
+  box-shadow: 0 4px 16px rgba(44, 26, 10, 0.1);
+  border-color: var(--warm-amber);
+  text-decoration: none;
+}
+.card-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 6px;
+}
+.card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--midnight-oak);
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+.card-snippet {
+  font-size: 15px;
+  color: var(--sienna);
+  line-height: 1.55;
+}
+.card-tags {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tag {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: var(--warm-cream);
+  color: var(--midnight-oak);
+}
+.tag.protein   { background: rgba(184, 101, 42, 0.15); color: var(--dark-walnut); }
+.tag.brain     { background: rgba(74, 138, 96, 0.15);  color: var(--midnight-oak); }
+.tag.gut       { background: rgba(212, 132, 60, 0.18); color: var(--dark-walnut); }
+.tag.hydration { background: rgba(44, 26, 10, 0.08);   color: var(--midnight-oak); }
+.tag.frailty   { background: rgba(139, 78, 34, 0.14);  color: var(--dark-walnut); }
+.tag.diet      { background: rgba(74, 138, 96, 0.22);  color: var(--midnight-oak); }
+.tag.vitamins  { background: rgba(232, 168, 90, 0.30); color: var(--dark-walnut); }
+
+/* ── Search bar (index page) ── */
+.search-wrap {
+  position: relative;
+  margin-bottom: 28px;
+}
+.search-wrap input {
+  width: 100%;
+  padding: 14px 18px 14px 46px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 17px;
+  font-family: var(--font);
+  background: var(--sn-white);
+  color: var(--midnight-oak);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.search-wrap input:focus { border-color: var(--warm-amber); }
+.search-wrap input::placeholder { color: var(--sienna); opacity: 0.8; }
+.search-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--sienna);
+  pointer-events: none;
+  font-size: 17px;
+}
+.search-count {
+  font-size: 14px;
+  color: var(--sienna);
+  margin-top: -20px;
+  margin-bottom: 20px;
+}
+.no-results { display: none; color: var(--sienna); font-size: 16px; margin-top: 20px; }
+
+/* ── Sources database page ── */
+.sources-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  align-items: center;
+}
+/* Filter pills follow Brand Kit buttons: Warm amber = active, Honey = hover, Midnight oak text (AA) */
+.filter-btn {
+  font: 700 14px/1.2 var(--font);
+  padding: 7px 15px;
+  border-radius: 20px;
+  border: 1.5px solid var(--warm-amber);
+  background: var(--sn-white);
+  color: var(--midnight-oak);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.filter-btn:hover { background: var(--honey); border-color: var(--honey); }
+.filter-btn.active { background: var(--warm-amber); border-color: var(--warm-amber); color: var(--midnight-oak); }
+
+.source-card {
+  background: var(--sn-white);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--warm-amber);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin-bottom: 12px;
+}
+.source-card.hidden { display: none; }
+.source-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--midnight-oak);
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+.source-title a { color: var(--midnight-oak); }
+.source-title a:hover { color: var(--terracotta); }
+.source-meta {
+  font-size: 14px;
+  color: var(--sienna);
+  margin-bottom: 6px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.source-summary {
+  font-size: 15px;
+  color: var(--sienna);
+  line-height: 1.55;
+}
+.source-briefing-link {
+  font-size: 14px;
+  color: var(--chestnut);
+  font-weight: 700;
+  margin-top: 8px;
+  display: inline-block;
+}
+p.source-briefing-link { margin-bottom: 0; }
+.source-briefing-link a { color: inherit; }
+
+/* ── Full sources database page (generated from sources/sources.db) ── */
+.db-card { border-left-color: var(--terracotta); }
+.db-badge {
+  font-size: 13px; font-weight: 700; line-height: 1.4;
+  background: var(--warm-cream); color: var(--midnight-oak);
+  border-radius: 20px; padding: 2px 11px; white-space: nowrap;
+}
+.db-card .source-meta a { color: var(--chestnut); font-weight: 700; word-break: break-word; }
+.db-toggle {
+  font: 700 15px var(--font); color: var(--chestnut);
+  background: none; border: none; padding: 0; margin-top: 4px; cursor: pointer;
+}
+.db-toggle:hover { color: var(--terracotta); text-decoration: underline; }
+.db-details { display: none; margin-top: 12px; padding-top: 2px; border-top: 1px solid var(--border); }
+.db-details.open { display: block; }
+.db-label {
+  font-size: 12px; font-weight: 700; letter-spacing: var(--label-tracking);
+  text-transform: uppercase; color: var(--terracotta); margin: 14px 0 6px;
+}
+.db-details .source-summary { font-size: 16px; line-height: 1.65; }
+/* Nutrition callout: Sage rule, Midnight oak text for AA at body size */
+.db-impact {
+  font-size: 16px; line-height: 1.65; color: var(--midnight-oak);
+  border-left: 4px solid var(--sage); background: var(--parchment);
+  padding: 10px 14px; border-radius: var(--radius-sm);
+}
+.db-tips { list-style: none; }
+.db-tips li { font-size: 16px; line-height: 1.6; color: var(--sienna); padding: 3px 0 3px 22px; position: relative; }
+.db-tips li::before {
+  content: ''; position: absolute; left: 4px; top: 0.75em;
+  width: 8px; height: 8px; border-radius: 50%; background: var(--sage);
+}
+.db-card mark { background: var(--honey); color: var(--midnight-oak); border-radius: 2px; padding: 0 2px; }
+
+/* ── Site footer (Brand Kit 07-components/footer.html) ── */
+.solo-footer {
+  display: grid;
+  grid-template-columns: minmax(200px, 300px) minmax(200px, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding: 32px var(--gutter);
+  background: var(--parchment);
+  color: var(--sienna);
+  border-top: 1px solid var(--border);
+}
+.solo-footer__brand { display: block; width: 100%; max-width: 300px; }
+.solo-footer__brand img { display: block; width: 100%; height: auto; }
+.solo-footer__tagline { margin: 0; text-align: center; font-size: 15px; line-height: 1.5; }
+.solo-footer__contact { display: grid; justify-items: end; gap: 6px; font-size: 14px; }
+.solo-footer__contact a { color: var(--chestnut); font-weight: 700; }
+.solo-footer__legal { grid-column: 1 / -1; color: var(--chestnut); font-size: 13px; line-height: 1.5; }
+
+/* ── Responsive ── */
+@media (max-width: 1180px) {
+  .solo-footer { grid-template-columns: 1fr; row-gap: 16px; }
+  .solo-footer__tagline { text-align: left; }
+  .solo-footer__contact { justify-items: start; }
+  .solo-footer__legal { grid-column: auto; }
+}
+
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); transition: transform 0.25s; }
+  .sidebar.open { transform: translateX(0); box-shadow: 0 0 40px rgba(44, 26, 10, 0.35); }
+  .main { margin-left: 0; }
+  .menu-toggle { display: inline-block; }
+  .content { padding: 28px 16px; }
+  .topbar { padding: 12px 16px; }
+  .solo-footer { padding: 28px 16px; }
+  .briefing-grid { grid-template-columns: 1fr; }
+}

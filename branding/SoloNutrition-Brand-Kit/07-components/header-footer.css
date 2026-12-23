@@ -1,0 +1,28 @@
+/* SoloNutrition header & footer — extracted from nutrition.here.now (Oct 2026). Requires ../06-tokens/tokens.css */
+.site-header { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between;
+  min-height: var(--sn-header-height); padding: 12px var(--sn-gutter);
+  background: rgba(250, 240, 224, 0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border); }
+.brand img { display: block; width: var(--sn-logo-header-width); max-width: 100%; height: auto; }
+.site-header nav { display: flex; gap: 6px; }
+.site-header nav a { color: var(--oak); border-radius: var(--sn-radius-sm); padding: 9px 12px; font-size: 14px; font-weight: 700; text-decoration: none; }
+.site-header nav a:hover { background: var(--cream); color: var(--terracotta); }
+
+.solo-footer { display: grid; grid-template-columns: 378px minmax(220px, 1fr) auto; align-items: center; gap: 28px 24px;
+  padding: 36px var(--sn-gutter); background: var(--parchment); color: var(--sienna); border-top: 1px solid var(--border); }
+.solo-footer__brand { display: block; width: var(--sn-logo-footer-width); max-width: 100%; }
+.solo-footer__brand img { display: block; width: 100%; height: auto; }
+.solo-footer__tagline { margin: 0; text-align: center; font-size: 14px; line-height: 1.5; }
+.solo-footer__contact { display: grid; justify-items: end; gap: 8px; color: var(--chestnut); font-size: 13px; }
+.solo-footer__contact a { color: var(--terracotta); font-size: 14px; font-weight: 700; }
+.solo-footer__contact span { font-weight: 700; }
+.solo-footer__legal { grid-column: 1 / -1; margin-left: 16px; color: var(--chestnut); font-size: 12px; line-height: 1.5; }
+
+@media (max-width: 900px) {
+  .site-header nav { display: none; }
+  .brand img { width: var(--sn-logo-header-width-mobile); }
+  .solo-footer { grid-template-columns: 1fr; row-gap: 20px; }
+  .solo-footer__tagline { text-align: left; }
+  .solo-footer__contact { justify-items: start; }
+  .solo-footer__legal { grid-column: auto; margin-left: 14px; }
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!-- Template: replace /PATH/TO and YOUR-NAME before installing on a Mac. -->
+<dict>
+  <key>Label</key><string>com.solonutrition.publish-site</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/PATH/TO/nutrition-research/scripts/publish-site.sh</string>
+  </array>
+  <!-- Sunday 07:30 local time, after the 05:35 briefing task has finished -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Weekday</key><integer>0</integer>
+    <key>Hour</key><integer>7</integer>
+    <key>Minute</key><integer>30</integer>
+  </dict>
+  <key>StandardOutPath</key><string>/Users/YOUR-NAME/.herenow/publish-site.log</string>
+  <key>StandardErrorPath</key><string>/Users/YOUR-NAME/.herenow/publish-site.log</string>
+</dict>
+</plist>

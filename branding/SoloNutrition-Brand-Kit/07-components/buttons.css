@@ -1,0 +1,10 @@
+/* Buttons as used on nutrition.here.now hero ("Find a recipe" / "Check a supplement") */
+.sn-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: var(--sn-radius-sm);
+  font: 700 15px/1 var(--sn-font); text-decoration: none; cursor: pointer; border: 1.5px solid transparent; }
+.sn-btn--primary { background: var(--sn-terracotta); color: var(--sn-parchment); }
+.sn-btn--primary:hover { background: var(--sn-warm-amber); }
+.sn-btn--secondary { background: transparent; color: var(--sn-terracotta); border-color: var(--sn-warm-amber); }
+.sn-btn--secondary:hover { background: var(--sn-warm-cream); }
+.sn-btn:focus-visible { outline: 3px solid var(--sn-honey); outline-offset: 2px; }
+.sn-callout--nutrition { border-left: 4px solid var(--sn-sage); background: #fff; padding: 14px 18px; border-radius: var(--sn-radius-sm);
+  color: var(--sn-sage); font-weight: 600; font-size: var(--sn-type-nutrition-size); }
