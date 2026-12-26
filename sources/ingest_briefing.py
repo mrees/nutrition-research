@@ -456,7 +456,7 @@ SITE_TEMPLATE = r"""<!DOCTYPE html>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Full Sources List — SoloNutrition</title>
-  <link rel="stylesheet" href="style.css?v=20261220"/>
+  <link rel="stylesheet" href="style.css?v=20261227"/>
   <link rel="icon" href="brand/favicon.ico" sizes="any"/>
   <link rel="icon" href="brand/favicon.svg" type="image/svg+xml"/>
   <link rel="apple-touch-icon" href="brand/apple-touch-icon-180.png"/>
@@ -501,7 +501,7 @@ SITE_TEMPLATE = r"""<!DOCTYPE html>
   </div>
 </div>
 
-<script src="nav.js?v=20261220"></script>
+<script src="nav.js?v=20261227"></script>
 <script>
   SN_NAV.render('sidebar', 'sources-database.html');
 

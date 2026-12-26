@@ -1,6 +1,7 @@
 /* SoloNutrition — shared navigation */
 const SN_NAV = {
   briefings: [
+    { id: "2026-12-27", date: "27 December 2026", short: "27 Dec", file: "briefing-2026-12-27.html", title: "Nutrition Briefing — 27 December 2026" },
     { id: "2026-12-20", date: "20 December 2026", short: "20 Dec", file: "briefing-2026-12-20.html", title: "Nutrition Briefing — 20 December 2026" },
     { id: "2026-12-13", date: "13 December 2026", short: "13 Dec", file: "briefing-2026-12-13.html", title: "Nutrition Briefing — 13 December 2026" },
     { id: "2026-12-06", date: "6 December 2026", short: "6 Dec", file: "briefing-2026-12-06.html", title: "Nutrition Briefing — 6 December 2026" },
