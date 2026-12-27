@@ -12,7 +12,7 @@ Each weekly briefing page exists in exactly one place: `web/briefing-YYYY-MM-DD.
    Then rebuild the sources pages (from `sources/`): `python3 -c "import ingest_briefing as ib; ib.regenerate_html()"`. Markdown briefings can use `python3 sources/ingest_briefing.py <file.md>` instead.
 4. Link the sources pages to the briefing's entries: `python3 sources/briefing_links.py`.
 5. Add it to the briefing archive: `python3 summary-archive/update-archive.py`. This rebuilds the archive's search index from `web/`; nothing is copied.
-6. Publish by pushing to `main` (see below). In the Mac folder, the `solonutrition-deploy` skill can still be used until the move to the cloud is complete.
+6. Publish by pushing to `main` (see below). GitHub holds the master copy; do not publish from the Mac folder.
 
 At the end of every session, log all activities carried out to the activity log at project_activity_log.md (in the top level of the nutrition-research working folder). Each entry must include the date and a brief description of what was done. Remove any duplicate entries before saving.
 

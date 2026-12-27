@@ -1,5 +1,7 @@
 # Weekly task review: 23 December 2026
 
+> **Superseded.** Since 27 December 2026 the weekly task and publishing have run in the cloud. Kept as a record only.
+
 ## Summary
 
 The briefings are written every week. The 6, 13 and 20 December briefings had not reached the website; they were published by hand on 23 December and checked on the live page. Automatic publishing still needs attention.
