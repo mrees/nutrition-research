@@ -14,7 +14,8 @@ Weekly, plain-language summaries of new nutrition research for adults over 75, e
 | `slide-decks/` | Early slide presentations |
 | `branding/` | The SoloNutrition Brand Kit |
 | `docs/` | Project guide, editorial guide and briefing archive |
-| `scripts/` | Website publishing script for the Mac |
+| `scripts/` | Former Mac publishing script, no longer used |
+| `.github/workflows/` | Publishes the website automatically when `web/` changes |
 | `project_activity_log.md` | A dated record of all work |
 
 This repository is public. Do not add email addresses, passwords, keys or personal computer paths.
